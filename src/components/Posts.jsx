@@ -1,37 +1,8 @@
 import { Bookmark, Copy, Grid3X3, Heart, MessageCircle, Repeat2, UserRound } from 'lucide-react'
 
-const posts = [
-  { src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=90', likes: 11, comments: 3 },
-  { src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=90', likes: 19, comments: 4 },
-]
+const posts = [{ src: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=90', likes: 11, comments: 3 }, { src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=90', likes: 19, comments: 4 }]
+const tabs = [['grid', Grid3X3, '게시물'], ['saved', Bookmark, '저장됨'], ['reposts', Repeat2, '재게시물'], ['tagged', UserRound, '태그됨']]
 
 export default function Posts({ activeTab, onTabChange }) {
-  const tabs = [
-    ['grid', Grid3X3, '게시물'], ['saved', Bookmark, '저장됨'],
-    ['reposts', Repeat2, '재게시물'], ['tagged', UserRound, '태그됨'],
-  ]
-
-  return (
-    <section className="posts-section">
-      <div className="tabbar">
-        {tabs.map(([id, Icon, label]) => (
-          <button key={id} onClick={() => onTabChange(id)} className={activeTab === id ? 'selected' : ''} aria-label={label}>
-            <Icon size={id === 'grid' ? 27 : 28} fill={id === 'grid' && activeTab === id ? 'currentColor' : 'none'} />
-          </button>
-        ))}
-      </div>
-      <div className="post-grid">
-        {posts.map(({ src, likes, comments }, index) => (
-          <article key={src} className="post-card group">
-            <img src={src} alt={`게시물 ${index + 1}`} />
-            <Copy className="multiple-post-icon" size={22} fill="white" />
-            <div className="post-hover">
-              <span><Heart size={28} fill="white" />{likes}</span>
-              <span><MessageCircle size={29} fill="white" />{comments}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
+  return <section className="border-t border-[#dbdbdb]"><div className="grid h-[62px] grid-cols-4">{tabs.map(([id, Icon, label]) => <button key={id} onClick={() => onTabChange(id)} className={`relative grid cursor-pointer place-items-center bg-transparent text-[#999] ${activeTab === id ? 'text-[#111] before:absolute before:-top-px before:h-0.5 before:w-[76px] before:bg-[#111]' : ''}`} aria-label={label}><Icon size={id === 'grid' ? 27 : 28} fill={id === 'grid' && activeTab === id ? 'currentColor' : 'none'} /></button>)}</div><div className="grid grid-cols-4 gap-0.5 max-[1000px]:grid-cols-3">{posts.map(({ src, likes, comments }, index) => <article key={src} className="group relative aspect-[3/4] overflow-hidden bg-[#eee]"><img className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.04]" src={src} alt={`게시물 ${index + 1}`} /><Copy className="absolute right-3.5 top-3.5 text-white drop-shadow-[0_1px_2px_rgb(0_0_0_/_35%)]" size={22} fill="white" /><div className="absolute inset-0 flex items-center justify-center gap-[31px] bg-black/60 text-2xl font-bold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"><span className="flex items-center gap-2"><Heart size={28} fill="white" />{likes}</span><span className="flex items-center gap-2"><MessageCircle size={29} fill="white" />{comments}</span></div></article>)}</div></section>
 }

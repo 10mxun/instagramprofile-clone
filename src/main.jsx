@@ -13,10 +13,10 @@ function App() {
   const [activeTab, setActiveTab] = useState('grid')
 
   return (
-    <div className="min-h-screen bg-white text-[#0f1419]">
+    <div className="min-h-screen bg-white font-sans text-[#0f1419]">
       <Sidebar activeMenu={activeMenu} onMenuChange={setActiveMenu} />
       <main className="min-h-screen">
-        <div className="profile-page">
+        <div className="mx-auto w-[calc(100%_-_115px)] max-w-[1504px] pt-[76px] max-[680px]:w-[calc(100%_-_24px)] max-[680px]:pt-5">
           <ProfileHeader />
           <Highlights />
           <Posts activeTab={activeTab} onTabChange={setActiveTab} />
