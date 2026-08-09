@@ -1,9 +1,2 @@
-# Instagram Profile Draft
-
-React + Tailwind CSS로 만든 PC용 인스타그램 프로필 화면 초안입니다.
-
-```bash
-npm install
-npm run dev
-```
-# instagramprofile-clone
+실행화면 입니다.
+<img width="2559" height="1478" alt="image" src="https://github.com/user-attachments/assets/9459a2ca-4598-4c58-8274-d5e5f1b41569" />
